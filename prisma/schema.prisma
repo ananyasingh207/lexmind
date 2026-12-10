@@ -1,0 +1,157 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id              String        @id @default(cuid())
+  name            String
+  email           String        @unique
+  passwordHash    String
+  chamberName     String?
+  barRegistration String?
+  phone           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  clients         Client[]
+  cases           Case[]
+  hearings        Hearing[]
+  documents       Document[]
+  tasks           Task[]
+  chatMessages    ChatMessage[]
+}
+
+model Client {
+  id         String   @id @default(cuid())
+  userId     String
+  fullName   String
+  email      String?
+  phone      String
+  address    String?
+  clientType String   @default("Individual")
+  notes      String?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cases      Case[]
+
+  @@index([userId])
+}
+
+model Case {
+  id            String        @id @default(cuid())
+  userId        String
+  clientId      String
+  title         String
+  caseNumber    String
+  courtName     String
+  courtLevel    String
+  caseType      String
+  partyRole     String
+  opposingParty String?
+  filingDate    DateTime
+  status        String        @default("Active")
+  description   String?
+  caseNotes     String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  client        Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  hearings      Hearing[]
+  documents     Document[]
+  tasks         Task[]
+  chatMessages  ChatMessage[]
+
+  @@index([userId])
+  @@index([clientId])
+}
+
+model Hearing {
+  id                  String    @id @default(cuid())
+  userId              String
+  caseId              String
+  hearingDate         DateTime
+  courtName           String
+  hearingType         String
+  outcome             String?
+  adjournmentReason   String?
+  interimOrderSummary String?
+  nextAction          String?
+  nextHearingDate     DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  user                User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  case                Case      @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([caseId])
+  @@index([hearingDate])
+}
+
+model Document {
+  id            String   @id @default(cuid())
+  userId        String
+  caseId        String
+  name          String
+  category      String
+  fileName      String
+  storageKey    String
+  mimeType      String
+  fileType      String
+  fileSize      Int
+  extractedText String
+  uploadedAt    DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  case          Case     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([caseId])
+}
+
+model Task {
+  id          String    @id @default(cuid())
+  userId      String
+  caseId      String?
+  title       String
+  description String?
+  dueDate     DateTime?
+  priority    String    @default("Medium")
+  status      String    @default("Pending")
+  completedAt DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  case        Case?     @relation(fields: [caseId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([caseId])
+  @@index([status])
+}
+
+model ChatMessage {
+  id          String   @id @default(cuid())
+  userId      String
+  caseId      String?
+  role        String
+  content     String
+  sourcesJson String?
+  createdAt   DateTime @default(now())
+
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  case        Case?    @relation(fields: [caseId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([caseId])
+}
+

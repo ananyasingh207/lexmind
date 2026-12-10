@@ -1,0 +1,46 @@
+/*
+ * From Uiverse.io by Yaseen549 - https://uiverse.io/Yaseen549/curly-termite-88
+ * MIT License, Copyright (c) Yaseen549 (Yaseen)
+ */
+
+.getStartedButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  background-color: #f97316;
+  border: 1px solid #ffffff;
+  border-radius: 5px;
+  padding: 12px 28px;
+  min-width: 168px;
+  box-shadow: 0px 6px 0px #c2410c;
+  transition: all 50ms;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.getStartedButton:hover {
+  background-color: #ea580c;
+}
+
+.getStartedButton:active {
+  box-shadow: 0px 2px 0px #c2410c;
+  position: relative;
+  top: 2px;
+}
+
+.compact {
+  font-size: 14px;
+  padding: 8px 18px;
+  min-width: 100px;
+  box-shadow: 0px 4px 0px #c2410c;
+}
+
+.compact:active {
+  box-shadow: 0px 1px 0px #c2410c;
+  top: 2px;
+}
+
