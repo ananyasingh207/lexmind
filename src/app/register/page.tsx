@@ -192,7 +192,7 @@ export default function RegisterPage() {
             href="/login"
             className="font-semibold text-[#F97316] hover:text-[#EA580C] underline underline-offset-4"
           >
-            Sign in instead
+            Login instead
           </Link>
         </div>
       </div>

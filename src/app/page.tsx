@@ -1,11 +1,15 @@
 import Link from "next/link";
 import {
-  Briefcase,
+  Folder,
   Users,
+  User,
   Calendar,
   FileText,
   Sparkles,
+  PenLine,
   FilePenLine,
+  Scale,
+  Landmark,
   ArrowRight,
 } from "lucide-react";
 import { getSessionUser } from "@/lib/auth";
@@ -16,7 +20,7 @@ export const dynamic = "force-dynamic";
 
 const FEATURES = [
   {
-    icon: Briefcase,
+    icon: Folder,
     title: "Case & Docket Management",
     description:
       "Track case numbers, courts, party roles, filing dates, and live matter statuses in one structured docket.",
@@ -46,7 +50,7 @@ const FEATURES = [
       "Ask questions across your uploaded petitions, notices, and orders with cited source document excerpts.",
   },
   {
-    icon: FilePenLine,
+    icon: PenLine,
     title: "Template Legal Drafting",
     description:
       "Generate editable Legal Notices, Bail Applications, Written Statements, and Petitions from live case data.",
@@ -56,18 +60,21 @@ const FEATURES = [
 const WORKFLOW_STEPS = [
   {
     step: "01",
+    icon: User,
     title: "Set up your chamber",
     description:
       "Create an advocate account or sign in with your chamber profile. Every record stays strictly isolated to your workspace.",
   },
   {
     step: "02",
+    icon: Folder,
     title: "Organize cases, hearings & files",
     description:
       "Link clients to court matters, schedule upcoming hearing dates, track filing deadlines, and upload PDF or TXT documents.",
   },
   {
     step: "03",
+    icon: FilePenLine,
     title: "Retrieve & draft faster",
     description:
       "Query uploaded documents in the AI Legal Assistant with source references and populate editable drafts in seconds.",
@@ -76,22 +83,25 @@ const WORKFLOW_STEPS = [
 
 const RESOURCES = [
   {
-    tag: "Supported Formats",
+    icon: FileText,
+    tag: "Document Processing",
     title: "PDF, TXT & DOCX Extraction",
     description:
-      "Local document parsing extracts searchable plain text from court orders, petitions, and notices without external cloud APIs.",
+      "Learn document parsing, relevant metadata capture and structured text extraction from various legal file types.",
   },
   {
-    tag: "Drafting Templates",
-    title: "5 Indian Legal Formats",
+    icon: Scale,
+    tag: "Drafting Support",
+    title: "Indian Legal Formats",
     description:
-      "Includes Legal Notice, Bail Application, Written Statement, Case Summary, and Basic Petition with verified source references.",
+      "Explore legal notice, bail application, written statement, and other commonly used and customizable Indian formats.",
   },
   {
-    tag: "Demo Workspace",
+    icon: Landmark,
+    tag: "Domain Context",
     title: "Pre-Seeded Indian Chambers",
     description:
-      "Explore sample District, Family, Commercial, Consumer, and High Court matters using advocate@lexmind.in / Password@123.",
+      "Explore sample clients, cases, courts and documents to try the core workflow with realistic, India-specific sample data.",
   },
 ];
 
@@ -151,34 +161,127 @@ export default async function HomePage() {
         id="features"
         className="scroll-mt-4 py-20 sm:py-24 px-6 sm:px-10 max-w-7xl mx-auto"
       >
-        <div className="max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
-            Features
-          </span>
-          <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#172642] tracking-tight">
-            Everything your chamber needs in one place
-          </h2>
-          <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
-            Purpose-built modules for solo advocates and small law firms to stay
-            on top of every court date, client record, and filing.
-          </p>
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-10">
+          <div className="max-w-xl">
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+                Features
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-14 h-[1px] bg-slate-300"
+              />
+            </div>
+
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#172642] tracking-tight leading-[1.15]">
+              Everything your chamber needs in{" "}
+              <span className="text-[#F97316] italic">one place</span>
+            </h2>
+            <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+              Purpose-built modules for solo advocates and small law firms to
+              stay on top of every court date, client record, and filing.
+            </p>
+          </div>
+
+          {/* Decorative Arched Courthouse Element */}
+          <div
+            aria-hidden="true"
+            className="hidden lg:block relative w-64 h-44 shrink-0 select-none"
+          >
+            {/* Smaller outlined orange arch overlapping on the left */}
+            <div className="absolute -left-32 bottom-0 w-24 h-16 rounded-t-full border-[1.5px] border-[#D97745]/75 border-b-0 z-10" />
+            {/* Darker outlined orange arch overlapping the peach frame */}
+            <div className="absolute -left-16 bottom-0 w-36 h-24 rounded-t-full border-[1.5px] border-[#D97745]/90 border-b-0 z-10" />
+            {/* Soft peach arched frame */}
+            <div className="absolute right-0 bottom-0 w-52 h-44 rounded-t-full bg-[#FDE5D7]/65 overflow-hidden flex items-end justify-center">
+              <svg
+                viewBox="0 0 200 175"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                className="w-48 h-auto"
+              >
+                <defs>
+                  <linearGradient id="featCol" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stopColor="#F5F2EE" />
+                    <stop offset="55%" stopColor="#E6E1DA" />
+                    <stop offset="100%" stopColor="#C8C1B8" />
+                  </linearGradient>
+                </defs>
+                {/* Pediment / Cornice */}
+                <polygon
+                  points="10,48 115,6 205,48"
+                  fill="#EDE9E3"
+                  stroke="#B8B0A6"
+                  strokeWidth="1.2"
+                />
+                <rect
+                  x="16"
+                  y="48"
+                  width="186"
+                  height="11"
+                  fill="#E4DFD8"
+                  stroke="#B8B0A6"
+                  strokeWidth="1"
+                />
+                <rect
+                  x="22"
+                  y="59"
+                  width="174"
+                  height="9"
+                  fill="#D8D2C9"
+                  stroke="#B8B0A6"
+                  strokeWidth="1"
+                />
+                {/* Column 1 */}
+                <rect x="38" y="68" width="26" height="10" rx="2" fill="#E6E1DA" stroke="#B8B0A6" />
+                <rect x="42" y="78" width="18" height="98" fill="url(#featCol)" stroke="#B8B0A6" />
+                <line x1="47" y1="80" x2="47" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+                <line x1="51" y1="80" x2="51" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+                <line x1="55" y1="80" x2="55" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+
+                {/* Column 2 */}
+                <rect x="92" y="68" width="26" height="10" rx="2" fill="#E6E1DA" stroke="#B8B0A6" />
+                <rect x="96" y="78" width="18" height="98" fill="url(#featCol)" stroke="#B8B0A6" />
+                <line x1="101" y1="80" x2="101" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+                <line x1="105" y1="80" x2="105" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+                <line x1="109" y1="80" x2="109" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+
+                {/* Column 3 */}
+                <rect x="146" y="68" width="26" height="10" rx="2" fill="#E6E1DA" stroke="#B8B0A6" />
+                <rect x="150" y="78" width="18" height="98" fill="url(#featCol)" stroke="#B8B0A6" />
+                <line x1="155" y1="80" x2="155" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+                <line x1="159" y1="80" x2="159" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+                <line x1="163" y1="80" x2="163" y2="174" stroke="#B8B0A6" strokeWidth="1" />
+              </svg>
+            </div>
+          </div>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {FEATURES.map((item) => {
             const Icon = item.icon;
             return (
               <div
                 key={item.title}
-                className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs"
+                className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex items-start gap-5 hover:border-[#F97316]/40 hover:shadow-sm transition-all"
               >
-                <Icon className="w-5 h-5 text-[#172642]" />
-                <h3 className="mt-4 text-base font-bold text-[#172642]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-                  {item.description}
-                </p>
+                <div className="pt-1 shrink-0">
+                  <Icon className="w-6 h-6 text-[#172642]" strokeWidth={1.75} />
+                </div>
+
+                <div
+                  aria-hidden="true"
+                  className="w-[1px] self-stretch bg-slate-200/80 shrink-0"
+                />
+
+                <div className="min-w-0">
+                  <h3 className="text-base font-bold text-[#172642] leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {item.description}
+                  </p>
+                </div>
               </div>
             );
           })}
@@ -192,29 +295,60 @@ export default async function HomePage() {
       >
         <div className="max-w-7xl mx-auto">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
-              How It Works
-            </span>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#172642] tracking-tight">
-              From filing upload to ready-to-edit draft in three steps
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+                How It Works
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-14 h-[1px] bg-[#F97316]/60"
+              />
+            </div>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#172642] tracking-tight leading-[1.15]">
+              From filing upload to ready-to-edit draft in{" "}
+              <span className="text-[#F97316] italic">three steps</span>
             </h2>
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-            {WORKFLOW_STEPS.map((step) => (
-              <div key={step.step} className="space-y-3">
-                <div className="text-2xl font-bold text-[#F97316]">
-                  {step.step}
+            {WORKFLOW_STEPS.map((step, idx) => {
+              const Icon = step.icon;
+              return (
+                <div
+                  key={step.step}
+                  className="relative bg-white rounded-2xl border border-slate-200/85 p-6 shadow-xs flex flex-col justify-between"
+                >
+                  {/* Exact Gap-Centered Connector Line & Dot (Desktop) */}
+                  {idx < WORKFLOW_STEPS.length - 1 && (
+                    <div
+                      aria-hidden="true"
+                      className="hidden md:flex items-center justify-center absolute left-full top-1/2 -translate-y-1/2 w-8 h-4 pointer-events-none"
+                    >
+                      <span className="w-full h-[1.5px] bg-[#F97316]/60" />
+                      <span className="absolute w-2.5 h-2.5 rounded-full bg-[#F97316]" />
+                    </div>
+                  )}
+
+                  <div>
+                    <div className="flex items-center gap-3.5">
+                      <div className="w-10 h-10 rounded-xl bg-[#FDE5D7]/80 text-[#172642] flex items-center justify-center shrink-0">
+                        <Icon className="w-5 h-5" strokeWidth={1.75} />
+                      </div>
+                      <span className="text-xl font-bold text-[#F97316]">
+                        {step.step}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 text-base font-bold text-[#172642]">
+                      {step.title}
+                    </h3>
+                    <p className="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="w-8 h-[2px] bg-[#172642] rounded-full" />
-                <h3 className="text-base font-bold text-[#172642] pt-1">
-                  {step.title}
-                </h3>
-                <p className="text-sm text-slate-600 leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -226,42 +360,66 @@ export default async function HomePage() {
       >
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="max-w-2xl">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#F97316]">
-              Resources
-            </span>
-            <h2 className="mt-2 text-2xl sm:text-3xl font-bold text-[#172642] tracking-tight">
-              Chamber guides & prototype overview
+            <div className="flex items-center gap-3">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#F97316]">
+                Resources
+              </span>
+              <span
+                aria-hidden="true"
+                className="w-14 h-[1px] bg-[#F97316]/60"
+              />
+            </div>
+            <h2 className="mt-3 text-3xl sm:text-4xl font-bold text-[#172642] tracking-tight">
+              Chamber guides &amp; prototype overview
             </h2>
           </div>
 
           <Link
             href={isLoggedIn ? "/dashboard" : "/login"}
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#172642] hover:text-[#F97316] transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#172642] hover:text-[#F97316] border-b-2 border-[#F97316] pb-1 transition-colors self-start sm:self-auto"
           >
-            <span>{isLoggedIn ? "Open Dashboard" : "Try Demo Account"}</span>
+            <span>{isLoggedIn ? "Open Dashboard" : "Open Resources"}</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
 
         <div className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {RESOURCES.map((res) => (
-            <div
-              key={res.title}
-              className="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex flex-col justify-between"
-            >
-              <div>
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                  {res.tag}
-                </span>
-                <h3 className="mt-2 text-base font-bold text-[#172642]">
-                  {res.title}
-                </h3>
-                <p className="mt-2 text-sm text-slate-600 leading-relaxed">
+          {RESOURCES.map((res) => {
+            const Icon = res.icon;
+            return (
+              <div
+                key={res.title}
+                className="bg-white rounded-2xl border border-slate-200/85 p-6 shadow-xs hover:border-[#F97316]/40 hover:shadow-sm transition-all"
+              >
+                <div className="flex items-center gap-4">
+                  <div className="shrink-0">
+                    <Icon
+                      className="w-6 h-6 text-[#172642]"
+                      strokeWidth={1.75}
+                    />
+                  </div>
+
+                  <div
+                    aria-hidden="true"
+                    className="w-[1px] h-9 bg-slate-200/90 shrink-0"
+                  />
+
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block">
+                      {res.tag}
+                    </span>
+                    <h3 className="text-base font-bold text-[#172642] leading-snug mt-0.5">
+                      {res.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <p className="mt-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
                   {res.description}
                 </p>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 

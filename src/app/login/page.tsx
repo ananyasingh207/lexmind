@@ -55,7 +55,7 @@ export default function LoginPage() {
     >
       <div className="w-full max-w-[430px] bg-white rounded-2xl border border-slate-200/80 shadow-[0_20px_50px_rgba(15,27,51,0.08)] p-8 sm:p-10">
         <h2 className="text-2xl font-bold text-[#172642] tracking-tight">
-          Sign in to LexMind
+          Login to LexMind
         </h2>
         <p className="text-sm text-slate-500 mt-1.5">
           Access your cases, hearings, and legal documents.
@@ -119,7 +119,7 @@ export default function LoginPage() {
             disabled={loading}
             className="w-full mt-2 py-2.5 px-4 rounded-lg bg-[#F97316] hover:bg-[#EA580C] text-white text-sm font-semibold shadow-sm transition-colors disabled:opacity-60 cursor-pointer"
           >
-            {loading ? "Signing in..." : "Sign In"}
+            {loading ? "Logging in..." : "Login"}
           </button>
         </form>
 
